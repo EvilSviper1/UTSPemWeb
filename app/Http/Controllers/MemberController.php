@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Member;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
     public function index()
     {
         return view('members.index', [
-            'members' => Member::latest()->get(),
+            'members' => Member::query()->orderBy('nim')->get(),
         ]);
     }
 
@@ -23,7 +24,7 @@ class MemberController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'nim' => ['required', 'string', 'max:30', 'unique:members,nim'],
+            'nim' => ['required', 'integer', 'min:0', 'max:2147483647', 'unique:human,nim'],
             'description' => ['required', 'string', 'max:255'],
             'photo' => ['nullable', 'url', 'max:2048'],
         ]);
@@ -43,7 +44,13 @@ class MemberController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'nim' => ['required', 'string', 'max:30', 'unique:members,nim,'.$member->id],
+            'nim' => [
+                'required',
+                'integer',
+                'min:0',
+                'max:2147483647',
+                Rule::unique('human', 'nim')->ignore($member->getKey(), $member->getKeyName()),
+            ],
             'description' => ['required', 'string', 'max:255'],
             'photo' => ['nullable', 'url', 'max:2048'],
         ]);

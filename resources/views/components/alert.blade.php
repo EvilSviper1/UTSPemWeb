@@ -1,6 +1,6 @@
 @if (session('success'))
-    <div class="alert" role="status">
+    <div class="alert alert-success alert-dismissible fade show" role="status">
         <span>{{ session('success') }}</span>
-        <button type="button" aria-label="Tutup" onclick="this.parentElement.remove()">&times;</button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
     </div>
 @endif

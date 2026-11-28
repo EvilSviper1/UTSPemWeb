@@ -7,6 +7,29 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Menjalankan aplikasi dengan MySQL lokal
+
+1. Pastikan PHP, Composer, dan MySQL (misalnya dari XAMPP) sudah terpasang dan server MySQL sedang berjalan.
+2. Buat database bernama `person_db` melalui phpMyAdmin atau MySQL:
+
+   ```sql
+   CREATE DATABASE person_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+3. Periksa file `.env` di folder proyek. Sesuaikan `DB_HOST`, `DB_PORT`, `DB_USERNAME`, dan `DB_PASSWORD` dengan konfigurasi MySQL lokal Anda. Jangan bagikan file `.env`.
+4. Jalankan perintah berikut dari folder proyek:
+
+   ```powershell
+   composer install
+   npm install
+   npm run build
+   php artisan key:generate
+   php artisan migrate
+   php artisan serve
+   ```
+
+   Buka alamat yang ditampilkan oleh `php artisan serve`. Tombol **Edit** dan **Hapus** pada kartu anggota menyimpan perubahan ke tabel `human`.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

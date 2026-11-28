@@ -1,0 +1,19 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+.member-card,
+.add-member-card {
+    min-height: 490px;
+}
+
+.member-photo {
+    height: 300px;
+    object-fit: cover;
+}
+
+.add-member-plus {
+    width: 84px;
+    height: 84px;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+}
