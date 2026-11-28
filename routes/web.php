@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [App\Http\Controllers\MemberController::class, 'index'])->name('members.index');
+Route::get('/members/create', [App\Http\Controllers\MemberController::class, 'create'])->name('members.create');
+Route::post('/members', [App\Http\Controllers\MemberController::class, 'store'])->name('members.store');
+Route::get('/members/{member}/edit', [App\Http\Controllers\MemberController::class, 'edit'])->name('members.edit');
+Route::put('/members/{member}', [App\Http\Controllers\MemberController::class, 'update'])->name('members.update');
+Route::delete('/members/{member}', [App\Http\Controllers\MemberController::class, 'destroy'])->name('members.destroy');
