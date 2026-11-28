@@ -24,10 +24,11 @@ class MemberController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'nim' => ['required', 'integer', 'min:0', 'max:2147483647', 'unique:human,nim'],
+            'nim' => ['required', 'string', 'regex:/^[0-9]{1,20}$/', 'unique:human,nim'],
             'description' => ['required', 'string', 'max:255'],
             'photo' => ['nullable', 'url', 'max:2048'],
         ]);
+        $data['photo'] = $data['photo'] ?? '';
 
         Member::create($data);
 
@@ -46,9 +47,8 @@ class MemberController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'nim' => [
                 'required',
-                'integer',
-                'min:0',
-                'max:2147483647',
+                'string',
+                'regex:/^[0-9]{1,20}$/',
                 Rule::unique('human', 'nim')->ignore($member->getKey(), $member->getKeyName()),
             ],
             'description' => ['required', 'string', 'max:255'],

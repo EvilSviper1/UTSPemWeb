@@ -34,9 +34,10 @@
 
                         <div class="mb-3">
                             <label class="form-label" for="nim">NIM</label>
-                            <input class="form-control" id="nim" type="number" name="nim"
-                                value="{{ old('nim', $member->nim ?? '') }}" min="0" max="2147483647" step="1" required>
-                            <div class="form-text">Masukkan NIM berupa angka.</div>
+                            <input class="form-control" id="nim" type="text" name="nim" inputmode="numeric"
+                                pattern="[0-9]{1,20}" maxlength="20"
+                                value="{{ old('nim', $member->nim ?? '') }}" required>
+                            <div class="form-text">Masukkan NIM berupa angka (maksimal 20 digit).</div>
                         </div>
 
                         <div class="mb-3">

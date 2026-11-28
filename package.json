@@ -12,5 +12,8 @@
     },
     "dependencies": {
         "bootstrap": "^5.3.8"
+    },
+    "optionalDependencies": {
+        "@esbuild/win32-x64": "^0.21.5"
     }
 }

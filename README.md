@@ -7,28 +7,34 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## Menjalankan aplikasi dengan MySQL lokal
+## Menjalankan aplikasi
 
-1. Pastikan PHP, Composer, dan MySQL (misalnya dari XAMPP) sudah terpasang dan server MySQL sedang berjalan.
-2. Buat database bernama `person_db` melalui phpMyAdmin atau MySQL:
+Proyek menggunakan SQLite secara default, sehingga pengguna lain tidak perlu menginstal atau membuat database MySQL. File database dibuat secara lokal dan tidak disimpan di GitHub.
 
-   ```sql
-   CREATE DATABASE person_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-
-3. Periksa file `.env` di folder proyek. Sesuaikan `DB_HOST`, `DB_PORT`, `DB_USERNAME`, dan `DB_PASSWORD` dengan konfigurasi MySQL lokal Anda. Jangan bagikan file `.env`.
-4. Jalankan perintah berikut dari folder proyek:
+1. Pastikan PHP 8.1 atau lebih baru (dengan ekstensi PDO SQLite), Composer, Node.js, dan npm sudah terpasang.
+2. Dari PowerShell di folder proyek, salin konfigurasi dan siapkan database SQLite:
 
    ```powershell
+   copy .env.example .env
+   if (!(Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite | Out-Null }
    composer install
    npm install
    npm run build
    php artisan key:generate
    php artisan migrate
+   ```
+
+3. Jalankan aplikasi:
+
+   ```powershell
    php artisan serve
    ```
 
-   Buka alamat yang ditampilkan oleh `php artisan serve`. Tombol **Edit** dan **Hapus** pada kartu anggota menyimpan perubahan ke tabel `human`.
+4. Buka alamat yang ditampilkan oleh `php artisan serve`.
+
+Setiap clone memiliki database SQLite lokalnya sendiri. Untuk mulai dengan tabel kosong, jalankan `php artisan migrate`; data yang ditambahkan setelah itu disimpan ke `database/database.sqlite`. Jangan commit file database atau `.env`.
+
+GitHub hanya menyimpan kode—membuka repository tidak otomatis menjalankan aplikasi sebagai website publik. Untuk membuatnya tersedia lewat internet, deploy aplikasi ke hosting yang mendukung PHP dan siapkan database persisten di hosting tersebut.
 
 ## About Laravel
 

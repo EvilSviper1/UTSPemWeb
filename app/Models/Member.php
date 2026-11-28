@@ -15,7 +15,7 @@ class Member extends Model
 
     public $incrementing = false;
 
-    protected $keyType = 'int';
+    protected $keyType = 'string';
 
     public $timestamps = false;
 
